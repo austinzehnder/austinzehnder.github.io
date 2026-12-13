@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0b2e22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>White Elephant</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, #14532d 0%, #0b2e22 55%, #06231a 100%);
+    color: #fff8e7; overflow: hidden; height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .flake { position: absolute; top: -2vh; color: #fff; opacity: .8; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(105vh) translateX(4vw); } }
+  #lights { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; padding-top: 6px; pointer-events: none; z-index: 3; }
+  #lights i { width: 12px; height: 12px; border-radius: 50%; animation: twinkle 1.6s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+  main { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px 20px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 5vw, 44px); letter-spacing: .02em; color: #f6d488; text-shadow: 0 2px 14px rgba(0,0,0,.45); margin-bottom: 18px; text-align: center; }
+  .hidden { display: none !important; }
+  /* setup */
+  #setup { width: min(560px, 100%); display: flex; flex-direction: column; gap: 14px; max-height: 100%; }
+  .row { display: flex; gap: 10px; }
+  input[type=text] {
+    flex: 1; min-width: 0; font-size: 20px; padding: 14px 16px; border-radius: 14px;
+    border: 2px solid rgba(246,212,136,.5); background: rgba(255,255,255,.08); color: #fff8e7; outline: none;
+  }
+  input[type=text]::placeholder { color: rgba(255,248,231,.45); }
+  button {
+    font: inherit; font-weight: 700; border: none; border-radius: 14px; cursor: pointer;
+    padding: 14px 22px; font-size: 18px; background: #b91c1c; color: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,.35); transition: transform .08s ease, opacity .15s;
+  }
+  button:active { transform: scale(.97); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.gold { background: linear-gradient(180deg, #e9c46a, #d4a017); color: #3a2a00; }
+  button.ghost { background: rgba(255,255,255,.1); color: #fff8e7; box-shadow: none; font-weight: 600; }
+  #chips { display: flex; flex-wrap: wrap; gap: 8px; overflow-y: auto; align-content: flex-start; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(246,212,136,.35); padding: 8px 8px 8px 14px; border-radius: 999px; font-size: 17px; }
+  .chip button { padding: 2px 9px; font-size: 15px; border-radius: 999px; background: rgba(0,0,0,.3); box-shadow: none; }
+  #count { text-align: center; opacity: .75; font-size: 15px; }
+  #start { font-size: 22px; padding: 16px; }
+  /* stage */
+  #stage { width: 100%; height: 100%; display: flex; gap: 18px; align-items: stretch; }
+  #spot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 0; text-align: center; }
+  #pickno { font-size: clamp(18px, 3.2vw, 30px); letter-spacing: .18em; text-transform: uppercase; color: #f6d488; font-weight: 700; min-height: 1.2em; }
+  #bigname {
+    font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.05;
+    font-size: clamp(48px, 13vw, 170px); text-shadow: 0 6px 34px rgba(0,0,0,.5);
+    overflow-wrap: anywhere; padding: 0 8px;
+  }
+  #bigname.reveal { animation: pop .55s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  #draw { font-size: clamp(20px, 3vw, 28px); padding: 16px 44px; border-radius: 999px; margin-top: 14px; }
+  #rail { width: min(240px, 30vw); display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+  #order { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .ord { display: flex; gap: 10px; align-items: baseline; background: rgba(255,255,255,.08); border-radius: 10px; padding: 8px 12px; font-size: clamp(15px, 2vw, 20px); }
+  .ord b { color: #f6d488; min-width: 1.6em; }
+  .ord.latest { background: rgba(185,28,28,.55); }
+  #left { opacity: .75; font-size: 15px; text-align: center; }
+  .railbtns { display: flex; flex-direction: column; gap: 8px; }
+  .railbtns button { padding: 11px 10px; font-size: 16px; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+  @media (orientation: portrait) {
+    #stage { flex-direction: column; }
+    #rail { width: 100%; flex-direction: row; align-items: flex-start; }
+    #order { max-height: 26dvh; }
+    .railbtns { flex-direction: row; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div id="lights"></div>
+<canvas id="confetti"></canvas>
+<main>
+  <section id="setup">
+    <h1>🎄 White Elephant 🎁</h1>
+    <div class="row">
+      <input type="text" id="namein" placeholder="Name" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+      <button id="add" class="gold">Add</button>
+    </div>
+    <div id="chips"></div>
+    <div id="count"></div>
+    <button id="start">Start draw</button>
+    <button id="clear" class="ghost hidden">Clear all</button>
+  </section>
+
+  <section id="stage" class="hidden">
+    <div id="spot">
+      <div id="pickno"></div>
+      <div id="bigname">🎁</div>
+      <button id="draw">Draw</button>
+    </div>
+    <aside id="rail">
+      <div id="order"></div>
+      <div>
+        <div id="left"></div>
+        <div class="railbtns" style="margin-top:8px">
+          <button id="undo" class="ghost">Undo</button>
+          <button id="again" class="gold hidden">Play again</button>
+          <button id="edit" class="ghost">Edit names</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+<script>
+(function () {
+  var KEY = "we-7k3x9p-v1";
+  var state = { names: [], order: [], drawn: 0, phase: "setup" };
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.names) state = saved; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var drawing = false;
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(s) { return s.replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // snow + lights
+  var snow = $("snow"), glyphs = ["❄", "•", "✻"];
+  for (var i = 0; i < 55; i++) {
+    var f = document.createElement("span"); f.className = "flake";
+    f.textContent = glyphs[i % glyphs.length];
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = 8 + Math.random() * 16 + "px";
+    f.style.animationDuration = 7 + Math.random() * 9 + "s";
+    f.style.animationDelay = -Math.random() * 12 + "s";
+    snow.appendChild(f);
+  }
+  var colors = ["#ef4444", "#f6d488", "#22c55e", "#38bdf8", "#f472b6"];
+  for (var k = 0; k < 28; k++) {
+    var dot = document.createElement("i");
+    dot.style.background = colors[k % colors.length];
+    dot.style.boxShadow = "0 0 14px 3px " + colors[k % colors.length];
+    dot.style.animationDelay = (k % 5) * 0.32 + "s";
+    $("lights").appendChild(dot);
+  }
+
+  function confetti() {
+    var cv = $("confetti"), ctx = cv.getContext("2d");
+    cv.width = innerWidth; cv.height = innerHeight;
+    var parts = [], cols = colors.concat(["#ffffff"]);
+    for (var i = 0; i < 130; i++) parts.push({
+      x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .5, y: innerHeight * .38,
+      vx: (Math.random() - .5) * 13, vy: -Math.random() * 11 - 4,
+      s: 5 + Math.random() * 7, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+      c: cols[i % cols.length]
+    });
+    var t0 = performance.now();
+    (function frame(t) {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      parts.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.vy += .32; p.vx *= .99; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .62); ctx.restore();
+      });
+      if (t - t0 < 1900) requestAnimationFrame(frame); else ctx.clearRect(0, 0, cv.width, cv.height);
+    })(t0);
+  }
+
+  function render() {
+    var setup = state.phase === "setup";
+    $("setup").classList.toggle("hidden", !setup);
+    $("stage").classList.toggle("hidden", setup);
+    if (setup) {
+      $("chips").innerHTML = state.names.map(function (n, i) {
+        return '<span class="chip">' + esc(n) + '<button data-rm="' + i + '" aria-label="Remove">✕</button></span>';
+      }).join("");
+      $("count").textContent = state.names.length ? state.names.length + (state.names.length === 1 ? " player" : " players") : "";
+      $("start").disabled = state.names.length < 2;
+      $("clear").classList.toggle("hidden", !state.names.length);
+      return;
+    }
+    var done = state.drawn >= state.order.length;
+    if (state.drawn === 0) { $("pickno").textContent = ""; $("bigname").textContent = "🎁"; }
+    else {
+      $("pickno").textContent = "Pick #" + state.drawn;
+      $("bigname").textContent = state.order[state.drawn - 1];
+    }
+    $("draw").classList.toggle("hidden", done);
+    $("draw").textContent = state.drawn === 0 ? "Draw first" : "Draw next";
+    $("again").classList.toggle("hidden", !done);
+    $("undo").disabled = state.drawn === 0 || drawing;
+    $("left").textContent = done ? "" : (state.order.length - state.drawn) + " left";
+    $("order").innerHTML = state.order.slice(0, state.drawn).map(function (n, i) {
+      return '<div class="ord' + (i === state.drawn - 1 ? " latest" : "") + '"><b>' + (i + 1) + '</b><span>' + esc(n) + "</span></div>";
+    }).join("");
+    var ord = $("order"); ord.scrollTop = ord.scrollHeight;
+  }
+
+  function addNames(raw) {
+    raw.split(/[,\n]/).forEach(function (part) {
+      var n = part.trim().replace(/\s+/g, " ");
+      if (n) state.names.push(n.slice(0, 40));
+    });
+    save(); render();
+  }
+  $("add").onclick = function () { addNames($("namein").value); $("namein").value = ""; $("namein").focus(); };
+  $("namein").addEventListener("keydown", function (e) { if (e.key === "Enter") $("add").click(); });
+  $("chips").onclick = function (e) {
+    var i = e.target.getAttribute && e.target.getAttribute("data-rm");
+    if (i !== null && i !== undefined) { state.names.splice(+i, 1); save(); render(); }
+  };
+  $("clear").onclick = function () { state.names = []; save(); render(); };
+  $("start").onclick = function () {
+    if ($("namein").value.trim()) { addNames($("namein").value); $("namein").value = ""; }
+    if (state.names.length < 2) return;
+    state.order = shuffle(state.names); state.drawn = 0; state.phase = "stage";
+    save(); render();
+  };
+  $("draw").onclick = function () {
+    if (drawing || state.drawn >= state.order.length) return;
+    drawing = true; $("draw").disabled = true; $("undo").disabled = true;
+    var remaining = state.order.slice(state.drawn), big = $("bigname");
+    big.classList.remove("reveal");
+    $("pickno").textContent = "Pick #" + (state.drawn + 1);
+    var spins = 0, total = 14;
+    var iv = setInterval(function () {
+      big.textContent = remaining[Math.floor(Math.random() * remaining.length)];
+      if (++spins >= total) {
+        clearInterval(iv);
+        state.drawn++; drawing = false;
+        save(); render();
+        big.classList.remove("reveal"); void big.offsetWidth; big.classList.add("reveal");
+        $("draw").disabled = false;
+        confetti();
+      }
+    }, 75);
+  };
+  $("undo").onclick = function () { if (!drawing && state.drawn > 0) { state.drawn--; save(); render(); } };
+  $("again").onclick = function () { state.order = shuffle(state.names); state.drawn = 0; save(); render(); };
+  $("edit").onclick = function () { state.phase = "setup"; state.order = []; state.drawn = 0; save(); render(); };
+  document.addEventListener("keydown", function (e) {
+    if (state.phase === "stage" && (e.key === " " || e.key === "Enter") && document.activeElement.tagName !== "BUTTON") {
+      e.preventDefault(); if (!$("draw").classList.contains("hidden")) $("draw").click();
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
