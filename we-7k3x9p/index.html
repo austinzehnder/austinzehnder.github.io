@@ -69,6 +69,27 @@
   .railbtns { display: flex; flex-direction: column; gap: 8px; }
   .railbtns button { padding: 11px 10px; font-size: 16px; }
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+  /* cat + rabbit parade */
+  #parade { position: fixed; left: 0; bottom: 1.5vh; width: 345px; height: 112px; z-index: 5; pointer-events: none; opacity: 0; }
+  #parade.run { animation: parade-ltr 2.6s linear forwards; }
+  #parade.run.rtl { animation-name: parade-rtl; }
+  @keyframes parade-ltr { 0% { transform: translateX(-370px); opacity: 1; } 100% { transform: translateX(105vw); opacity: 1; } }
+  @keyframes parade-rtl { 0% { transform: translateX(105vw); opacity: 1; } 100% { transform: translateX(-370px); opacity: 1; } }
+  #parade .flip { position: relative; width: 100%; height: 100%; }
+  #parade.rtl .flip { transform: scaleX(-1); }
+  .animal { position: absolute; bottom: 0; }
+  #cat { left: 0; width: 178px; animation: gallop .3s ease-in-out infinite; }
+  #rabbit { right: 0; width: 152px; animation: hop .46s ease-in-out infinite; }
+  @keyframes gallop { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+  @keyframes hop { 0%,100% { transform: translateY(0) rotate(2deg) scaleY(.96); } 45% { transform: translateY(-18px) rotate(-3deg) scaleY(1.02); } }
+  .leg { transform-box: fill-box; transform-origin: 50% 0; animation: legswing .3s ease-in-out infinite alternate; }
+  .leg.b { animation-delay: -.15s; }
+  @keyframes legswing { from { transform: rotate(30deg); } to { transform: rotate(-30deg); } }
+  .tailwag { transform-box: fill-box; transform-origin: 100% 90%; animation: wag .3s ease-in-out infinite alternate; }
+  @keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+  .earflop { transform-box: fill-box; transform-origin: 50% 100%; animation: flop .46s ease-in-out infinite; }
+  @keyframes flop { 0%,100% { transform: rotate(4deg); } 45% { transform: rotate(-9deg); } }
+  @media (prefers-reduced-motion: reduce) { #parade { display: none; } }
   @media (orientation: landscape) and (max-height: 540px) {
     main { padding: 22px 16px 12px; }
     #lights i { width: 9px; height: 9px; }
@@ -88,6 +109,9 @@
     #left { font-size: 13px; }
     .railbtns { gap: 6px; }
     .railbtns button { padding: 8px 10px; font-size: 15px; }
+    #parade { width: 275px; height: 88px; bottom: .5vh; }
+    #cat { width: 142px; }
+    #rabbit { width: 122px; }
   }
   @media (orientation: portrait) {
     #stage { flex-direction: column; }
@@ -101,6 +125,47 @@
 <div id="snow"></div>
 <div id="lights"></div>
 <canvas id="confetti"></canvas>
+<div id="parade" aria-hidden="true"><div class="flip">
+  <svg id="cat" class="animal" viewBox="0 0 160 100">
+    <path class="tailwag" d="M30 56 Q4 52 9 26" fill="none" stroke="#ed8b1d" stroke-width="10" stroke-linecap="round"/>
+    <path d="M14 34 Q10 42 13 48" fill="none" stroke="#c2610a" stroke-width="4" stroke-linecap="round"/>
+    <g class="leg b"><rect x="40" y="66" width="10" height="28" rx="5" fill="#d97706"/></g>
+    <g class="leg"><rect x="54" y="66" width="10" height="28" rx="5" fill="#ed8b1d"/></g>
+    <g class="leg"><rect x="100" y="66" width="10" height="28" rx="5" fill="#d97706"/></g>
+    <g class="leg b"><rect x="113" y="66" width="10" height="28" rx="5" fill="#ed8b1d"/></g>
+    <ellipse cx="76" cy="57" rx="49" ry="24" fill="#ed8b1d"/>
+    <ellipse cx="80" cy="68" rx="34" ry="12" fill="#fbbf24" opacity=".5"/>
+    <path d="M58 36 q5 11 0 22 M76 34 q5 11 0 22 M94 36 q5 11 0 20" fill="none" stroke="#c2610a" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="103,30 107,6 123,20" fill="#ed8b1d"/><polygon points="108,25 110,13 119,20" fill="#f9a8d4"/>
+    <polygon points="127,20 142,5 145,29" fill="#ed8b1d"/><polygon points="132,20 140,12 141,25" fill="#f9a8d4"/>
+    <circle cx="123" cy="42" r="24" fill="#f59e0b"/>
+    <path d="M112 22 q2 6 0 10 M123 20 q2 6 0 10 M134 22 q2 6 0 10" fill="none" stroke="#c2610a" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="140" cy="51" rx="11" ry="8" fill="#fde68a"/>
+    <polygon points="145,45 152,47 146,51" fill="#ec4899"/>
+    <circle cx="132" cy="40" r="5" fill="#2f7d4f"/><circle cx="133" cy="40" r="2.2" fill="#111"/><circle cx="134" cy="38" r="1.2" fill="#fff"/>
+    <path d="M142 50 L158 45 M142 53 L158 53 M142 56 L156 61" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M103 52 Q116 67 133 60" fill="none" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="119" cy="64" r="4.5" fill="#f6d488"/>
+  </svg>
+  <svg id="rabbit" class="animal" viewBox="0 0 140 100">
+    <g class="earflop"><ellipse cx="90" cy="19" rx="7" ry="18" fill="#4b5563" transform="rotate(10 90 19)"/><ellipse cx="90" cy="20" rx="3.5" ry="12" fill="#6b7280" transform="rotate(10 90 20)"/></g>
+    <g class="earflop"><ellipse cx="104" cy="17" rx="7" ry="18" fill="#374151" transform="rotate(18 104 17)"/><ellipse cx="104" cy="18" rx="3.5" ry="12" fill="#5b6470" transform="rotate(18 104 18)"/></g>
+    <circle cx="23" cy="54" r="11" fill="#d1d5db"/>
+    <circle cx="55" cy="62" r="27" fill="#5b6470"/><circle cx="79" cy="57" r="24" fill="#5b6470"/>
+    <circle cx="38" cy="67" r="20" fill="#525b66"/><circle cx="66" cy="47" r="20" fill="#646e7a"/>
+    <ellipse cx="68" cy="73" rx="27" ry="12" fill="#9ca3af" opacity=".65"/>
+    <ellipse cx="33" cy="85" rx="19" ry="7" fill="#4b5563"/>
+    <path d="M22 82 v6 M30 81 v7" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="103" cy="52" r="21" fill="#5b6470"/>
+    <circle cx="92" cy="63" r="12" fill="#646e7a"/><circle cx="113" cy="63" r="12" fill="#646e7a"/>
+    <circle cx="109" cy="50" r="3.6" fill="#111"/><circle cx="110" cy="49" r="1.2" fill="#fff"/>
+    <ellipse cx="122" cy="57" rx="4" ry="3" fill="#f9a8d4"/>
+    <path d="M122 60 q-2 4 -6 4 M122 60 q2 4 6 3" fill="none" stroke="#374151" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M118 56 L133 52 M118 59 L133 60" stroke="#e5e7eb" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="89" cy="85" rx="11" ry="6" fill="#4b5563"/>
+    <ellipse cx="106" cy="84" rx="13" ry="6.5" fill="#ffffff"/>
+  </svg>
+</div></div>
 <main>
   <section id="setup">
     <h1>🎄 White Elephant 🎁</h1>
@@ -253,9 +318,15 @@
     state.order = shuffle(state.names); state.drawn = 0; state.phase = "stage";
     save(); render();
   };
+  var paradeRtl = false;
   $("draw").onclick = function () {
     if (drawing || state.drawn >= state.order.length) return;
     drawing = true; $("draw").disabled = true; $("undo").disabled = true;
+    var parade = $("parade");
+    parade.classList.remove("run", "rtl"); void parade.offsetWidth;
+    paradeRtl = !paradeRtl;
+    if (paradeRtl) parade.classList.add("rtl");
+    parade.classList.add("run");
     var remaining = state.order.slice(state.drawn), big = $("bigname");
     big.classList.remove("reveal");
     $("pickno").textContent = "Pick #" + (state.drawn + 1);
