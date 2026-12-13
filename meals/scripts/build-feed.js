@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..');
 const APP_JS = path.join(ROOT, 'app.js');
 const OUT = path.join(ROOT, 'feed.ics');
 
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const SPECIALS = { leftovers: 'Leftovers', 'eating-out': 'Eating Out' };
 
 function escICS(s) {

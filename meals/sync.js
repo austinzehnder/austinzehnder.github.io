@@ -8,7 +8,7 @@
  *   WeekSync.loadAllWeekStates()        — async, every saved week's {week, state}
  *     (one fetch; used to count how often each recipe has been planned)
  *
- * weekStart is an ISO date string (YYYY-MM-DD) for the Monday of the week.
+ * weekStart is an ISO date string (YYYY-MM-DD) for the Sunday of the week.
  * Every week is its own record, keyed by week-start — past weeks are never
  * overwritten when a new week starts.
  *
@@ -156,7 +156,7 @@
   function saveWeek(weekStart, state) {
     if (state === undefined && weekStart && typeof weekStart === 'object') {
       state = weekStart;
-      weekStart = currentMondayISO();
+      weekStart = currentSundayISO();
     }
     localWrite(weekStart, state);
     /* Background push; a failed push still leaves the local copy, and the
@@ -170,7 +170,7 @@
       /* No remote row: one-time migration of a pre-history local record. */
       try {
         var legacy = localStorage.getItem(LEGACY_KEY);
-        if (legacy && weekStart === currentMondayISO()) {
+        if (legacy && weekStart === currentSundayISO()) {
           var parsed = JSON.parse(legacy);
           saveWeek(weekStart, parsed);
           localStorage.removeItem(LEGACY_KEY);
@@ -211,11 +211,10 @@
     });
   }
 
-  function currentMondayISO() {
+  function currentSundayISO() {
     var now = new Date();
     var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var diff = (d.getDay() + 6) % 7; // days since Monday
-    d.setDate(d.getDate() - diff);
+    d.setDate(d.getDate() - d.getDay()); // back to Sunday
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 

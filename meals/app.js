@@ -83,7 +83,7 @@ var RECIPES = [
   steps: ["Heat oven to 425°F. Toss the broccoli with olive oil, garlic, salt, and pepper on a sheet pan.", "Arrange the nuggets on the same pan (or a second one). Bake 12–15 minutes, flipping the nuggets once, until crispy and the broccoli is charred at the edges.", "Shower the broccoli with parmesan and a squeeze of lemon right out of the oven.", "Serve with the dipping sauces."] },
 ];
 
-var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 var SPECIALS = {
   leftovers: { name: "Leftovers", img: "assets/leftovers.jpg?v=2" },
   "eating-out": { name: "Eating Out", img: "assets/eating-out.jpg?v=2" }
@@ -131,21 +131,22 @@ var EFFORT_ORDER = { easy: 0, medium: 1, involved: 2 };
 
 /* ---------------- state ---------------- */
 
-/* Weeks are keyed by their Monday (ISO date, YYYY-MM-DD). Each week is its
-   own record — past weeks are kept, never overwritten. Either partner can
-   load and save any week's record (no viewer role); the sync adapter owns
-   where those records live. */
+/* Weeks are keyed by their Sunday (ISO date, YYYY-MM-DD) and run Sunday
+   through Saturday. Each week is its own record — past weeks are kept,
+   never overwritten. Either partner can load and save any week's record
+   (no viewer role); the sync adapter owns where those records live.
+   (Weeks ran Monday-first until Dec 13, 2026; saved weeks were migrated
+   to Sunday keys so every dinner kept its date.) */
 
-function mondayOf(d) {
+function sundayOf(d) {
   var date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  var diff = (date.getDay() + 6) % 7; // days since Monday
-  date.setDate(date.getDate() - diff);
+  date.setDate(date.getDate() - date.getDay()); // back to Sunday
   return date;
 }
 function toISODate(d) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
-function thisWeekStart() { return toISODate(mondayOf(new Date())); }
+function thisWeekStart() { return toISODate(sundayOf(new Date())); }
 function addDaysISO(iso, n) {
   var p = iso.split("-");
   var d = new Date(+p[0], +p[1] - 1, +p[2]);
@@ -157,8 +158,8 @@ function weekLabel(iso) {
   var d = new Date(+p[0], +p[1] - 1, +p[2]);
   return "Week of: " + d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 }
-/* Calendar date for a day of the viewed week: idx 0 = Monday .. 6 = Sunday.
-   Weeks always run Monday through Sunday, keyed by the Monday start date. */
+/* Calendar date for a day of the viewed week: idx 0 = Sunday .. 6 = Saturday.
+   Weeks always run Sunday through Saturday, keyed by the Sunday start date. */
 function dateForDayIndex(idx) {
   var p = currentWeekStart.split("-");
   var d = new Date(+p[0], +p[1] - 1, +p[2]);
@@ -270,11 +271,11 @@ function jumpToDate(value) {
   if (!value) return;
   var p = value.split("-");
   var picked = new Date(+p[0], +p[1] - 1, +p[2]); // local date, no UTC shift
-  switchWeek(toISODate(mondayOf(picked)));
+  switchWeek(toISODate(sundayOf(picked)));
 }
 
 async function renderWeekNav() {
-  /* "Week of: [Monday date]" on the planner and grocery tabs, kept in step
+  /* "Week of: [Sunday date]" on the planner and grocery tabs, kept in step
      with the week being viewed. The line is also the way back: when viewing
      any other week it reads "· back to this week" and tapping it jumps to
      the current week. (The old week picker showed an ISO week number like
@@ -289,7 +290,7 @@ async function renderWeekNav() {
     el.classList.toggle("away", !isCurrent);
     el.disabled = isCurrent;
   });
-  /* Keep the "Jump to a date" pickers showing the viewed week's Monday. */
+  /* Keep the "Jump to a date" pickers showing the viewed week's Sunday. */
   var pj = $("plannerJumpDate");
   if (pj) pj.value = currentWeekStart;
   var gj = $("groceryJumpDate");
