@@ -574,8 +574,6 @@ function closeMealPicker() {
 
 function renderPlanner() {
   var grid = $("plannerGrid");
-  var anyPlanned = DAYS.some(function (d) { return !!weekState.assignments[d]; });
-  $("plannerHint").style.display = anyPlanned ? "none" : "block";
   grid.innerHTML = DAYS.map(function (day, idx) {
     var a = weekState.assignments[day];
     var dateStr = shortDate(dateForDayIndex(idx));
