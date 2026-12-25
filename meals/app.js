@@ -121,7 +121,8 @@ var BLUR = {
   "smash-burgers.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwB0OjWksYYfKB696ytVsXRWW0XeB1x2ra1vSb03DfZJMRnoo7VBpWn3MKubiTBrj9p7OV5PQ35eaOm5xLSMHKyLhh2NFdhe6XbX5KLH+8z98UVvCrCSujN05I7cxiWTIPSszV0tbVN1xOI1Pb1ooqpUoza5kTGbjsctP4ltLEn7HEXb+89FFFdPsoQ0SIc3LVn/2Q==",
   "steak-frites.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDUt9Wa20Pzn+eQNjFMXVVnAdAVY9QTWddxmylMF4v7hzww7UwaTdZD2p86HqGFYVIuSsjeDindnXWF8HUL6Cis/TLWcMNwKn3orOnOaVrDnGN9Gf/Z",
   "thai-basil-tofu.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAfQ29tcHJlc3NlZCBieSBqcGVnLXJlY29tcHJlc3P/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAeABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwC3eeL41kaOyhM5HUjpTbbxfhgt5bGJWONw5xWJaWqRw4hUbiMknpU8pCW7K+JDnJG3pXK67vob+yVrncLqUTwK0TBgw4xRXBWUs4WWIbkGNyiirUW9SNh0BK2ysSoX0z1qESu7SO7BUz2q7fWCxSiSE4U8hT0FQpbtKcSMCvoBisvZO5r7UTTg7XDzMxZfurmir0UYEiIvAFFdKVlYwbu7n//Z",
-  "pizza-night.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAgABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDorXw9Y2iBpwHb1aluotJDCGVYwSOKzPFmouhVImbIONq+tcpMLudPtD7sgY5PSsnVk3dPQpxUdLG/q+gIsRnsjuTuooqbwfcyzxSJMSwXjBorSFa61JdPqit4qs51uGnUnb7VzMUlxOQiAt65r1Q/ZtTg3IVkSqaaJBFJvSNR+FY+zlHRaml1J3bM3wpaultvZSrufmGKKdrXiG20qMwW7Brjpx2orWFLS7Jc+iP/2Q=="
+  "pizza-night.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAgABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDorXw9Y2iBpwHb1aluotJDCGVYwSOKzPFmouhVImbIONq+tcpMLudPtD7sgY5PSsnVk3dPQpxUdLG/q+gIsRnsjuTuooqbwfcyzxSJMSwXjBorSFa61JdPqit4qs51uGnUnb7VzMUlxOQiAt65r1Q/ZtTg3IVkSqaaJBFJvSNR+FY+zlHRaml1J3bM3wpaultvZSrufmGKKdrXiG20qMwW7Brjpx2orWFLS7Jc+iP/2Q==",
+  "biscuits-and-gravy.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDdmuShpRPviOOtF1B5nQVXjUwA76x5rOxva6uYt3JcNdEAHbRWxmOVidooqXFt3TKU0uho79wyKoXZZjiiitbXMiOGJjwKKKKaQNn/2Q=="
 };
 function blurFor(src) { var f = String(src).split('/').pop().split('?')[0]; return BLUR[f] || ''; }
 /* Inline style that paints the blurred preview behind a photo while it
@@ -776,7 +777,7 @@ function pluralUnit(unit, value) {
    instead of splitting into "broccoli florets" / "small broccoli florets" /
    "side: steamed broccoli". "crushed" is deliberately NOT stripped: crushed
    vs diced vs whole tomatoes are different cans. */
-var NORM_ADJ = ["small", "large", "medium", "baby", "fresh", "dried", "ground", "grated", "finely", "shredded", "chopped", "diced", "minced", "sliced", "steamed", "roasted", "day-old", "cooked", "jasmine", "russet", "heavy", "sharp", "crumbled", "black", "charred"];
+var NORM_ADJ = ["small", "large", "medium", "baby", "fresh", "dried", "ground", "grated", "finely", "shredded", "chopped", "diced", "minced", "sliced", "steamed", "roasted", "day-old", "cooked", "jasmine", "russet", "heavy", "sharp", "crumbled", "black", "charred", "salted", "unsalted"];
 function normKey(item) {
   var s = item.replace(/^side:\s*/, "");
   var words = s.split(" ");
@@ -879,9 +880,9 @@ function sectionForItem(item) {
   if (/\b(crushed tomatoes|tomato paste|diced tomatoes|sun-dried tomatoes)\b/.test(s)) return "Pantry";
   if (/\b(salmon|fish|shrimp|prawn|chicken|beef|pork|steaks?|sausages?|bacon|meat|impossible)\b/.test(s)) return "Meat & Seafood";
   if (/\b(milk|cheese|butter|cream|yogurt|yoghurt|eggs?|paneer|cotija|parmesan|mozzarella|cheddar|feta)\b/.test(s)) return "Dairy & Eggs";
-  if (/\b(bread|naan|tortillas?|buns?|rolls?|baguette|pita|dough)\b/.test(s)) return "Bakery & Bread";
+  if (/\b(bread|naan|tortillas?|buns?|rolls?|baguette|pita|dough|biscuits?)\b/.test(s)) return "Bakery & Bread";
   if (/\b(spinach|broccoli|kale|avocado|cucumber|tomato|onion|garlic|ginger|lemon|lime|carrot|potato|asparagus|zucchini|green beans|corn|mushroom|basil|cilantro|parsley|lettuce|greens|tofu|apple|banana|mango|herb)\b/.test(s)) return "Produce";
-  if (/\b(rice|pasta|noodle|macaroni|udon|ramen|gnocchi|couscous|polenta|flour|oil|sauce|soy|miso|vinegar|spice|cumin|paprika|chili|peppercorns?|curry|paste|sugar|salt|honey|peanuts?|cashews?|almonds?|sesame|stock|broth|tamarind|gochujang|doubanjiang|oregano|yeast)\b/.test(s)) return "Pantry";
+  if (/\b(rice|pasta|noodle|macaroni|udon|ramen|gnocchi|couscous|polenta|flour|oil|sauce|soy|miso|vinegar|spice|cumin|paprika|chili|pepper|peppercorns?|curry|paste|sugar|salt|honey|peanuts?|cashews?|almonds?|sesame|stock|broth|tamarind|gochujang|doubanjiang|oregano|yeast)\b/.test(s)) return "Pantry";
   return "Other";
 }
 
@@ -898,6 +899,15 @@ function groupedGroceryItems() {
     var sec = (ex.section && STORE_SECTIONS.indexOf(ex.section) !== -1) ? ex.section : sectionForItem(ex.name);
     groups[sec].push({ label: ex.name, key: "extra:" + ex.name.toLowerCase(), extra: true, name: ex.name });
   });
+  /* Checked-off items sink to the bottom of their section; the rest keep
+     their order (Array.sort is stable). */
+  STORE_SECTIONS.forEach(function (sec) {
+    groups[sec].sort(function (a, b) {
+      var ca = weekState.checked.indexOf(a.key) !== -1 ? 1 : 0;
+      var cb = weekState.checked.indexOf(b.key) !== -1 ? 1 : 0;
+      return ca - cb;
+    });
+  });
   return STORE_SECTIONS.map(function (sec) {
     return { section: sec, items: groups[sec] };
   }).filter(function (g) { return g.items.length; });
@@ -908,6 +918,16 @@ function renderGrocery() {
   var extras = Array.isArray(weekState.extras) ? weekState.extras : [];
   $("groceryEmpty").style.display = (recipes.length || extras.length) ? "none" : "block";
   var groups = groupedGroceryItems();
+  var totalItems = 0, remainingItems = 0;
+  groups.forEach(function (g) {
+    g.items.forEach(function (it) {
+      totalItems += 1;
+      if (weekState.checked.indexOf(it.key) === -1) remainingItems += 1;
+    });
+  });
+  $("groceryRemaining").textContent = !totalItems ? ""
+    : remainingItems ? remainingItems + (remainingItems === 1 ? " item" : " items") + " remaining"
+    : "All checked off";
   var box = $("groceryCombined");
   box.innerHTML = groups.map(function (g) {
     var items = g.items.map(function (it) {
@@ -926,7 +946,9 @@ function renderGrocery() {
       if (cb.checked && idx === -1) weekState.checked.push(key);
       if (!cb.checked && idx !== -1) weekState.checked.splice(idx, 1);
       saveWeek();
-      cb.closest(".grocery-item").classList.toggle("checked", cb.checked);
+      /* Re-render so the item sinks to (or rises from) the bottom of its
+         section and the remaining count updates. */
+      renderGrocery();
     });
   });
   box.querySelectorAll("[data-remove-extra]").forEach(function (btn) {

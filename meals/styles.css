@@ -358,6 +358,8 @@ button.btn.danger:hover { background: rgba(217, 123, 108, 0.08); filter: none; }
 }
 #toast.show { display: block; }
 .empty-state { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.grocery-remaining { color: var(--muted); font-size: 14px; margin: 18px 0 2px; }
+.grocery-remaining:empty { display: none; }
 .grocery-section {
   margin: 24px 0 10px; padding-top: 16px;
   border-top: 1px solid var(--line);
